@@ -71,7 +71,7 @@
                         <p class="project-type">Web development</p>
                         <h3>GameLibrary</h3>
                         <p>A centralized dashboard for discovering games, strategies, tips, and tricks.</p>
-                        <button class="text-button" type="button">View project <span aria-hidden="true">→</span></button>
+                        <a class="text-button" href="GameLibrary/index.html" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">→</span></a>
                     </div>
                 </article>
 
@@ -215,8 +215,12 @@
         }
 
         document.querySelectorAll('.project-card').forEach(card => {
-            card.addEventListener('click', () => openProject(card));
+            card.addEventListener('click', event => {
+                if (event.target.closest('a')) return;
+                openProject(card);
+            });
             card.addEventListener('keydown', event => {
+                if (event.target.closest('a')) return;
                 if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
                     openProject(card);
