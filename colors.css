@@ -440,7 +440,7 @@ footer h2 {
 
 .experience-strip {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     border: 1px solid rgba(88, 166, 255, 0.25);
 }
 
@@ -453,11 +453,11 @@ footer h2 {
     border-right: 1px solid rgba(88, 166, 255, 0.25);
 }
 
-.experience-strip div:nth-child(3n) {
+.experience-strip div:nth-child(4n) {
     border-right: none;
 }
 
-.experience-strip div:nth-child(-n+3) {
+.experience-strip div:nth-child(-n+4) {
     border-bottom: 1px solid rgba(88, 166, 255, 0.25);
 }
 
@@ -665,6 +665,24 @@ footer {
 }
 
 @media (max-width: 900px) {
+    .experience-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .experience-strip div:nth-child(2n) {
+        border-right: none;
+    }
+
+    .experience-strip div:nth-child(-n+6) {
+        border-bottom: 1px solid rgba(88, 166, 255, 0.25);
+    }
+
+    .experience-strip div:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-content: center;
+        border-right: none;
+    }
+
     .hero {
         grid-template-columns: 1fr 0.65fr;
         gap: 32px;
@@ -765,6 +783,11 @@ footer {
         min-height: 90px;
         border-right: none;
         border-bottom: 1px solid rgba(88, 166, 255, 0.25);
+    }
+
+    .experience-strip div:last-child:nth-child(odd) {
+        grid-column: auto;
+        justify-content: flex-start;
     }
 
     .experience-strip div:last-child {
